@@ -1,269 +1,610 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Website Dekorasi</title>
-  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
-    body{line-height:1.6; color:#000000;}
-    a{text-decoration:none; color:inherit;}
-    img{max-width:100%; display:block;}
-    
-    header{display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#ef0070; box-shadow:0 2px 5px rgba(0,0,0,0.1); position:sticky; top:0; z-index:1000; color: rgb(255, 255, 255);}
-    .logo{font-size:22px; font-weight:bold;}
-    nav{display:flex; gap:20px;}
-    nav a{color:#ffffff; font-weight:500;}
-    .btn{background:rgb(255, 255, 255); color:#ef0070; padding:10px 20px; border:none; border-radius:4px; cursor:pointer;}
-    
-    .hero{position:relative; text-align:center;}
-    .hero img{width:100%; height:500px; object-fit:cover;}
-    .hero-text{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; background:rgba(0,0,0,0.4); padding:20px; border-radius:6px;}
-    .hero-text h1{font-size:40px; margin-bottom:10px;}
-    
-    section{padding:60px 40px;}
-    .about{display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;}
-    .about h2{margin-bottom:20px;}
-    .about ul{margin-top:15px; list-style:none;}
-    .about ul li{margin:6px 0;}
-    
-    .services{background:#f6f2ef;}
-    .services h2{text-align:center; margin-bottom:40px;}
-    .service-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;}
-    .service-card{background:#fff; padding:20px; border-radius:6px; box-shadow:0 2px 5px rgba(0,0,0,0.1); text-align:center;}
-    .service-card img{width:50px; margin-bottom:10px;}
-    
-    .projects h2{text-align:center; margin-bottom:30px;}
-    .project-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
-    .project-card {
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  height: 250px; /* tinggi seragam */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ef0070">
+<title>Dekorasi Hafiz | Make Every Moment Beautiful</title>
+<link rel="shortcut icon" href="logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--pink:#ef0070;--pink-dark:#bd0057;--pink-light:#fff0f6;--dark:#21151b;--gray:#777078}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--dark);overflow-x:hidden}
+body.loading{overflow:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%}
+button{font:inherit}
 
-.project-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* gambar isi penuh, tetap rapi */
-}
+/* PRELOADER */
+.preloader{position:fixed;inset:0;background:var(--pink);z-index:10000;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:15px}
+.preloader h1{font-family:'Playfair Display',serif;font-size:40px}
+.loader-line{width:140px;height:3px;background:rgba(255,255,255,.3);overflow:hidden;border-radius:10px}
+.loader-line::after{content:"";display:block;width:40%;height:100%;background:#fff;animation:loading 1s infinite ease-in-out}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
 
-    
-    .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:20px; text-align:center; background:#f6f2ef; padding:40px 20px; margin:40px 0;}
-    .stats h3{font-size:22px; margin-bottom:5px; color:#6c513a;}
-    
-    footer{background:#333; color:#fff; text-align:center; padding:20px;}
-    
-    /* Responsive */
-    @media(max-width:768px){
-      header{flex-direction:column; gap:10px;}
-      .about{grid-template-columns:1fr;}
-      .hero-text h1{font-size:26px;}
-      .project-grid {
-      grid-template-columns: repeat(2, 1fr); /* 2 kolom di layar kecil */
-    }
-    }
-    .about img,
-.about-img {
-  max-width: 80%;   /* supaya tidak terlalu lebar di desktop */
-  height: auto;
-  border-radius: 8px;
-  display: block;
-  margin: 0 auto;
-}
+/* NAVBAR */
+header{width:100%;position:fixed;top:0;left:0;z-index:1000;padding:20px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(239,0,112,.87);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;transition:.4s}
+header.scrolled{padding:13px 7%;background:rgba(255,255,255,.92);color:var(--pink);box-shadow:0 5px 30px rgba(0,0,0,.07)}
+.logo{font-family:'Playfair Display',serif;font-size:25px;font-weight:700;letter-spacing:1px}
+nav{display:flex;align-items:center;gap:35px}
+nav a{font-size:14px;font-weight:600;position:relative}
+nav a::after{content:"";position:absolute;bottom:-7px;left:0;width:0;height:2px;background:currentColor;transition:.3s}
+nav a:hover::after{width:100%}
+.nav-order{background:#fff;color:var(--pink);padding:12px 23px;border-radius:50px;font-weight:700;transition:.3s}
+header.scrolled .nav-order{background:var(--pink);color:#fff}
+.nav-order:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(239,0,112,.2)}
+.nav-order::after{display:none}
+.menu-toggle{display:none;font-size:28px;cursor:pointer;border:none;background:none;color:inherit}
 
-.location {
-  padding: 60px 20px;
-  background: #f6f2ef;
-}
+/* HERO */
+.hero{height:100vh;min-height:650px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#5a1737}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(rgba(20,0,10,.35),rgba(20,0,10,.55)),url("png/WhatsApp Image 2025-09-10 at 10.42.07.png") center/cover no-repeat;transform:scale(1.15);will-change:transform}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:25px}
+.hero-tag{font-size:12px;letter-spacing:5px;text-transform:uppercase;margin-bottom:25px;display:block}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(45px,7vw,85px);line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:#ffb7d5}
+.hero p{font-size:17px;line-height:1.8;max-width:600px;margin:auto;opacity:.9}
+.hero-buttons{display:flex;justify-content:center;gap:15px;margin-top:35px;flex-wrap:wrap}
+.btn-primary,.btn-outline{padding:15px 30px;border-radius:50px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:.4s}
+.btn-primary{background:var(--pink);color:#fff}
+.btn-outline{border:1px solid #fff;color:#fff;backdrop-filter:blur(8px)}
+.btn-primary:hover,.btn-outline:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.scroll-down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:3px;z-index:2;animation:floating 2s infinite}
+@keyframes floating{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
 
-.location-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* map di kiri, alamat di kanan */
-  gap: 30px;
-  align-items: center;
-  max-width: 1000px;   /* supaya tidak terlalu melebar */
-  margin: 0 auto;      /* posisikan ke tengah */
-}
+/* LIQUID */
+.liquid-cursor{position:fixed;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:999;background:radial-gradient(circle,rgba(255,0,112,.12),rgba(255,0,112,.04) 50%,transparent 70%);transform:translate(-50%,-50%);filter:blur(12px);mix-blend-mode:multiply}
+.liquid-shape{position:absolute;width:260px;height:260px;border-radius:45% 55% 60% 40%;background:rgba(255,100,170,.2);filter:blur(2px);animation:liquidMove 9s ease-in-out infinite alternate;pointer-events:none}
+.liquid-shape.one{top:15%;left:-120px}
+.liquid-shape.two{bottom:5%;right:-120px;animation-delay:-4s}
+@keyframes liquidMove{0%{transform:rotate(0) scale(1);border-radius:45% 55% 60% 40%}50%{transform:rotate(180deg) scale(1.2);border-radius:60% 40% 35% 65%}100%{transform:rotate(360deg) scale(.9);border-radius:35% 65% 55% 45%}}
 
-.location h2 {
-  margin-bottom: 15px;
-  color: #ef0070;
-  text-align: center;
-}
+/* EARTH (BARU) */
+.earth{padding:0;height:100vh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#3a0d28 0%,#16060f 70%);color:#fff}
+#earthCanvas{position:absolute;inset:0;width:100%;height:100%}
+.earth-text{position:absolute;left:0;right:0;text-align:center;padding:0 7%;pointer-events:none}
+.earth-text.intro{top:13%}
+.earth-text.after{top:42%;opacity:0}
+.earth-text h2{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,60px);line-height:1.15}
+.earth-text p{margin-top:12px;font-size:14px;letter-spacing:3px;opacity:.75}
 
-.address {
-  text-align: center; /* teks alamat juga rata tengah */
-}
+/* GENERAL */
+section{padding:110px 7%;position:relative}
+.section-label{color:var(--pink);text-transform:uppercase;font-size:12px;letter-spacing:4px;font-weight:800;margin-bottom:15px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(35px,4vw,52px);line-height:1.2;margin-bottom:20px}
+.section-desc{color:var(--gray);line-height:1.9;font-size:15px}
 
-.address p {
-  margin: 8px 0;
-}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;overflow:hidden}
+.about-image{position:relative;padding:15px}
+.about-image img{height:480px;object-fit:cover;border-radius:180px 180px 15px 15px;box-shadow:0 25px 60px rgba(239,0,112,.12)}
+.about-image::before{content:"";position:absolute;width:200px;height:200px;background:var(--pink-light);border-radius:50%;top:-30px;left:-30px;z-index:-1}
+.about-list{list-style:none;margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.about-list li{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.check{color:var(--pink);font-size:18px}
 
-@media(max-width:768px) {
-  .location-container {
-    grid-template-columns: 1fr; /* jadi 1 kolom di HP */
-    text-align: center;
-  }
-}
-.video-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* video di kiri, teks di kanan */
-  gap: 30px;
-  align-items: center;
-  padding: 60px 40px;
-  background: #fff;
-}
+/* VIDEO */
+.video-section{background:#fff5f9;display:grid;grid-template-columns:1.2fr 1fr;gap:65px;align-items:center}
+.video-container{position:relative}
+.video-container video{width:100%;max-height:450px;object-fit:cover;border-radius:15px;box-shadow:0 25px 60px rgba(239,0,112,.13)}
 
-.video-section video {
-  width: 100%;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
+/* PROJECTS: gallery auto-scroll naik/turun */
+.projects{background:#fff;overflow:hidden}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 55px}
+.gallery-window{position:relative;height:min(88vh,780px);overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.g-col{position:relative}
+.g-track{display:flex;flex-direction:column;will-change:transform}
+.project-card{flex:none;height:300px;margin-bottom:22px;position:relative;overflow:hidden;border-radius:15px;cursor:pointer;background:var(--pink-light);box-shadow:0 18px 40px rgba(239,0,112,.15);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.project-card:nth-child(3n+2){height:380px}
+.project-card:nth-child(4n){height:340px}
+.project-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 30px 60px rgba(239,0,112,.3);z-index:3}
+.project-card:hover img{transform:scale(1.12)}
+.project-card::after{content:"Dekorasi Hafiz";position:absolute;bottom:0;left:0;width:100%;padding:25px;color:#fff;font-family:'Playfair Display',serif;font-size:22px;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:.4s}
+.project-card:hover::after{opacity:1}
+.gallery-hint{text-align:center;margin-top:18px;font-size:12px;letter-spacing:3px;color:var(--gray)}
 
-.video-text h2 {
-  color: #ef0070;
-  margin-bottom: 15px;
-}
+/* SERVICES */
+.services{background:var(--pink-light);overflow:hidden}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.service-card{background:#fff;border-radius:18px;padding:38px 20px;text-align:center;transition:.4s;transform-style:preserve-3d;box-shadow:0 10px 35px rgba(0,0,0,.03)}
+.service-card:hover{box-shadow:0 25px 50px rgba(239,0,112,.12);background:var(--pink);color:#fff}
+.service-card img{width:65px;height:65px;object-fit:contain;margin:0 auto 20px;transition:.4s}
+.service-card:hover img{transform:scale(1.15) rotate(-8deg)}
+.service-card h3{font-size:16px}
 
-.video-text p {
-  line-height: 1.6;
-  color: #333;
-}
+/* STATS */
+.stats{background:var(--pink);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:20px}
+.stat-item h3{font-family:'Playfair Display',serif;font-size:45px}
+.stat-item p{opacity:.8;font-size:14px}
 
-@media(max-width: 768px) {
-  .video-section {
-    grid-template-columns: 1fr; /* jadi 1 kolom di HP */
-    text-align: center;
-  }
-  .video-section video {
-    max-width: 90%;
-    margin: 0 auto;
-  }
-}
+/* LOCATION */
+.location{background:#fff}
+.location-container{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;max-width:1100px;margin:auto}
+.location iframe{width:100%;height:350px;border:none;border-radius:15px;box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.address-card{background:var(--pink-light);padding:40px;border-radius:20px}
+.address-card h2{color:var(--pink);font-family:'Playfair Display',serif;font-size:35px;margin-bottom:20px}
+.address-card p{margin:17px 0;color:#5f5359;line-height:1.7;font-size:14px}
 
-  </style>
+/* CTA */
+.cta{background:linear-gradient(120deg,#e90070,#ff76ad);color:#fff;text-align:center;padding:90px 20px}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,55px);margin-bottom:15px}
+.cta p{opacity:.9;margin-bottom:30px}
+.cta .btn-primary{background:#fff;color:var(--pink)}
+
+/* FOOTER */
+footer{background:#24151d;color:#fff;padding:35px 7%;text-align:center}
+footer h2{font-family:'Playfair Display',serif;margin-bottom:10px}
+footer p{color:#c7b6bf;font-size:13px}
+
+.reveal{opacity:0;transform:translateY(45px)}
+.reveal-left{opacity:0;transform:translateX(-50px)}
+.reveal-right{opacity:0;transform:translateX(50px)}
+
+.float-order{position:fixed;bottom:25px;right:25px;z-index:900;background:var(--pink);color:#fff;padding:15px 22px;border-radius:50px;font-weight:700;font-size:13px;box-shadow:0 10px 30px rgba(239,0,112,.3);transition:.3s}
+.float-order:hover{transform:translateY(-5px) scale(1.04)}
+
+@media(max-width:900px){
+  .about{gap:35px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  header{padding:17px 6%}
+  .menu-toggle{display:block}
+  nav{position:absolute;top:100%;left:0;width:100%;padding:25px;background:#fff;color:var(--pink);display:none;flex-direction:column;gap:25px;box-shadow:0 10px 25px rgba(0,0,0,.07)}
+  nav.active{display:flex}
+  .hero{min-height:650px}
+  .hero h1{font-size:46px}
+  section{padding:75px 6%}
+  .earth{padding:0}
+  .about,.video-section,.location-container{grid-template-columns:1fr;gap:35px}
+  .about-image img{height:380px}
+  .gallery-window{grid-template-columns:repeat(2,1fr);gap:12px;height:80vh}
+  .g-col:nth-child(3){display:none}
+  .project-card{height:220px;margin-bottom:12px}
+  .project-card:nth-child(3n+2){height:280px}
+  .project-card:nth-child(4n){height:250px}
+  .service-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .service-card{padding:25px 12px}
+  .stats{grid-template-columns:1fr;padding:60px 20px}
+  .address-card{padding:25px}
+  .liquid-cursor{display:none}
+}
+@media(max-width:450px){
+  .hero h1{font-size:39px}
+  .hero p{font-size:14px}
+  .about-list{grid-template-columns:1fr}
+  .project-card{height:170px}
+  .project-card:nth-child(3n+2){height:220px}
+  .project-card:nth-child(4n){height:195px}
+  .service-card h3{font-size:13px}
+  .float-order{bottom:15px;right:15px;padding:13px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
-<body>
-  <header>
-    <div class="logo">dekorasihafiz</div>
-    <nav>
-      <a href="https://dekorasi-blush.vercel.app/">Order</a>
-      <a href="#about">Tentang</a>
-      <a href="#layanan">Pelayanan</a>
-    </nav>
-    <button class="btn"><a href="https://www.instagram.com/dekorasihafiz/">instagram</button></a>
-  </header>
 
-  <section class="hero">
-    <img src="png/WhatsApp Image 2025-09-10 at 10.42.07.png" alt="Interior Design">
-    <div class="hero-text">
-      <h1>We Create Amazing Designs</h1>
-      <p>make your event great</p>
+<body class="loading">
+
+<div class="preloader">
+  <h1>Dekorasi Hafiz</h1>
+  <div class="loader-line"></div>
+  <p>Creating beautiful moments...</p>
+</div>
+
+<div class="liquid-cursor"></div>
+
+<header id="header">
+  <div class="logo">Dekorasi<span>Hafiz.</span></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <nav id="navMenu">
+    <a href="#home">Home</a>
+    <a href="#about">Tentang</a>
+    <a href="#layanan">Pelayanan</a>
+    <a href="#projects">Gallery</a>
+    <a href="#location">Lokasi</a>
+    <a href="https://www.dekorasihafiz.web.id/" class="nav-order">Order Now ↗</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="liquid-shape one"></div>
+  <div class="liquid-shape two"></div>
+  <div class="hero-content">
+    <span class="hero-tag">DECORATION • EVENT • MOMENTS</span>
+    <h1>We Create <span>Amazing</span> Designs</h1>
+    <p>Menghadirkan dekorasi indah dan elegan untuk setiap momen spesial dalam hidup Anda.</p>
+    <div class="hero-buttons">
+      <a href="https://www.dekorasihafiz.web.id/" class="btn-primary">Explore & Order ↗</a>
+      <a href="#projects" class="btn-outline">View Gallery ↓</a>
     </div>
-  </section>
-
-  <section class="about" id="about">
-  <div>
-    <h2>Beautiful & Memorable Decoration for Special Moments</h2>
-    <p>Kami menghadirkan dekorasi istimewa untuk momen berharga Anda, mulai dari aqiqah, ulang tahun, hingga acara keluarga. Dengan sentuhan warna lembut, balon cantik, dan hiasan yang elegan, suasana akan menjadi lebih indah dan penuh kenangan.</p>
-    <ul>
-      <li>✔ Dekorasi Aqiqah & Syukuran</li>
-      <li>✔ Dekorasi Ulang Tahun</li>
-      <li>✔ Dekorasi Event & Gathering</li>
-      <li>✔ Balon & Properti Custom</li>
-    </ul>
   </div>
-  <div>
-    <img src="png/WhatsApp Image 2025-09-10 at 11.22.47 (1).jpeg" alt="Dekorasi Aqiqah" class="about-img">
+  <div class="scroll-down">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- EARTH: bumi berputar, lalu pecah saat scroll -->
+<section class="earth" id="earth">
+  <canvas id="earthCanvas"></canvas>
+  <div class="earth-text intro">
+    <h2>Dari Batam untuk Setiap Pesta</h2>
+    <p>SCROLL UNTUK MEMECAH BUMI ↓</p>
+  </div>
+  <div class="earth-text after">
+    <h2>Pecahan Momen Indah</h2>
   </div>
 </section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image reveal-left">
+    <img src="png/WhatsApp Image 2025-09-10 at 11.22.47 (1).jpeg" alt="Dekorasi Hafiz">
+  </div>
+  <div class="about-content reveal-right">
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Beautiful & Memorable Decoration for Special Moments</h2>
+    <p class="section-desc">
+      Kami menghadirkan dekorasi istimewa untuk momen berharga Anda, mulai dari aqiqah, ulang tahun, hingga acara keluarga.
+      Dengan sentuhan warna lembut, balon cantik, dan hiasan elegan, kami menciptakan suasana yang indah dan penuh kenangan.
+    </p>
+    <ul class="about-list">
+      <li><span class="check">✦</span> Dekorasi Aqiqah</li>
+      <li><span class="check">✦</span> Dekorasi Ulang Tahun</li>
+      <li><span class="check">✦</span> Event & Gathering</li>
+      <li><span class="check">✦</span> Balon Custom</li>
+    </ul>
+    <br>
+    <a href="https://www.dekorasihafiz.web.id/" class="btn-primary">Pesan Sekarang ↗</a>
+  </div>
+</section>
+
+<!-- VIDEO -->
 <section class="video-section">
-  <div class="video-container">
-    <video controls poster="png/WhatsApp Image 2025-09-10 at 10.42.07.png">
+  <div class="video-container reveal-left">
+    <video controls poster="png/WhatsApp Image 2025-09-10 at 10.42.07.png" preload="metadata">
       <source src="dekorasipink.mp4" type="video/mp4">
-      Browser Anda tidak mendukung tag video.
+      Browser Anda tidak mendukung video.
     </video>
   </div>
-  <div class="video-text">
-    <h2>Lihat Proses Dekorasi Kami</h2>
-    <p>
-      Saksikan bagaimana tim kami menata dekorasi dengan penuh perhatian dan detail. 
-      Setiap balon, bunga, dan ornamen disusun dengan cinta agar menciptakan suasana
-      yang indah dan berkesan untuk setiap acara Anda.
+  <div class="video-text reveal-right">
+    <div class="section-label">Our Process</div>
+    <h2 class="section-title">See The Magic Behind Every Decoration</h2>
+    <p class="section-desc">
+      Saksikan bagaimana tim kami menata dekorasi dengan penuh perhatian dan detail.
+      Setiap balon, bunga, dan ornamen disusun agar menciptakan suasana yang indah dan berkesan untuk setiap acara Anda.
     </p>
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-heading reveal">
+    <div class="section-label">Our Portfolio</div>
+    <h2 class="section-title">Latest Projects</h2>
+    <p class="section-desc">Beberapa hasil karya dekorasi kami untuk berbagai momen spesial.</p>
+  </div>
+  <div class="gallery-window" id="gallery"></div>
+  <p class="gallery-hint">SCROLL UNTUK MEMPERCEPAT · ARAHKAN KURSOR UNTUK BERHENTI</p>
+</section>
 
-
-  <section class="projects">
-    <h2>Latest Projects</h2>
-    <div class="project-grid">
-      <div class="project-card"><img src="png/dekor22.png" alt="Project"></div>
-      <div class="project-card"><img src="png/WhatsApp Image 2025-09-10 at 11.22.47.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/WhatsApp Image 2025-09-10 at 11.22.52.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor14.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor21.png" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor18.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/WhatsApp Image 2025-09-10 at 11.22.46 (1).jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor9.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor15.jpeg" alt="Project"></div>
-      <div class="project-card"><img src="png/dekor16.jpeg" alt="Project"></div>
-    </div>
-  </section>
-
+<!-- SERVICES -->
 <section class="services" id="layanan">
-  <h2>Layanan Dekorasi Spesial Kami</h2>
+  <div class="section-heading reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Layanan Dekorasi Spesial Kami</h2>
+    <p class="section-desc">Berbagai layanan dekorasi untuk membuat acara Anda semakin berkesan.</p>
+  </div>
   <div class="service-grid">
-    <div class="service-card">
-      <!-- Icon Aqiqah / Baby -->
-      <img src="https://cdn-icons-png.flaticon.com/512/3082/3082031.png" alt="Aqiqah">
-      <h3>Dekorasi Aqiqah</h3>
-    </div>
-    <div class="service-card">
-      <!-- Icon Birthday -->
-      <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Birthday">
-      <h3>Dekorasi Ulang Tahun</h3>
-    </div>
-    <div class="service-card">
-      <!-- Icon Wedding -->
-      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png" alt="Wedding">
-      <h3>Dekorasi Pernikahan & Lamaran</h3>
-    </div>
-    <div class="service-card">
-      <!-- Icon Event -->
-      <img src="https://cdn-icons-png.flaticon.com/512/857/857681.png" alt="Event">
-      <h3>Dekorasi Event </h3>
-    </div>
+    <div class="service-card"><img src="https://cdn-icons-png.flaticon.com/512/3082/3082031.png" alt="Aqiqah" loading="lazy"><h3>Dekorasi Aqiqah</h3></div>
+    <div class="service-card"><img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Birthday" loading="lazy"><h3>Dekorasi Ulang Tahun</h3></div>
+    <div class="service-card"><img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png" alt="Wedding" loading="lazy"><h3>Pernikahan & Lamaran</h3></div>
+    <div class="service-card"><img src="https://cdn-icons-png.flaticon.com/512/857/857681.png" alt="Event" loading="lazy"><h3>Dekorasi Event</h3></div>
   </div>
 </section>
 
-<section class="location">
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-item reveal"><h3><span class="counter" data-target="100">0</span>+</h3><p>Happy Moments</p></div>
+  <div class="stat-item reveal"><h3><span class="counter" data-target="50">0</span>+</h3><p>Decoration Projects</p></div>
+  <div class="stat-item reveal"><h3><span class="counter" data-target="100">0</span>%</h3><p>Creative Design</p></div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
   <div class="location-container">
-    <div class="map">
-      <!-- Google Maps Embed -->
-      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d997.2614609934234!2d104.1016908597025!3d1.127484756399998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1759482503875!5m2!1sid!2sid"  width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    <div class="map reveal-left">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d997.2614609934234!2d104.1016908597025!3d1.127484756399998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1759482503875!5m2!1sid!2sid" loading="lazy" allowfullscreen></iframe>
     </div>
-    <div class="address">
+    <div class="address-card reveal-right">
+      <div class="section-label">Find Us</div>
       <h2>Alamat Kami</h2>
-      <p>Kota Batam,Kepulauan Riau,Batam center</p>
+      <p>📍 Kota Batam, Kepulauan Riau, Batam Center</p>
       <p>📞 +62 852-7110-6448</p>
       <p>✉️ dekorasihafiz@gmail.com</p>
-      <p>Buka: 09.00 - 21.00 WIB</p>
+      <p>🕒 Buka: 09.00 - 21.00 WIB</p>
+      <a href="https://www.dekorasihafiz.web.id/" class="btn-primary">Hubungi Kami ↗</a>
     </div>
   </div>
 </section>
 
-
+<!-- CTA -->
+<section class="cta">
+  <div class="reveal">
+    <div class="section-label" style="color:white">Let's Create Something Beautiful</div>
+    <h2>Make Your Event Unforgettable</h2>
+    <p>Percayakan momen spesial Anda bersama Dekorasi Hafiz.</p>
+    <a href="https://www.dekorasihafiz.web.id/" class="btn-primary">Order Your Decoration ↗</a>
+  </div>
+</section>
 
 <footer>
-  <p>© 2022 Dekorasi Hafiz. Terimakasih sudah memesan</p>
+  <h2>Dekorasi Hafiz.</h2>
+  <p>© 2026 Dekorasi Hafiz. Terima kasih telah mempercayai kami.</p>
 </footer>
 
+<a href="https://www.dekorasihafiz.web.id/" class="float-order">Order Sekarang ↗</a>
+
+<script>
+// PRELOADER
+window.addEventListener("load", () => {
+  const done = () => {
+    document.querySelector(".preloader").style.display = "none";
+    document.body.classList.remove("loading");
+    startAnimations();
+  };
+  if (window.gsap) gsap.to(".preloader", {opacity:0, duration:.8, delay:.3, onComplete:done});
+  else done();
+});
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+menuToggle.addEventListener("click", () => {
+  const opened = navMenu.classList.toggle("active");
+  menuToggle.textContent = opened ? "×" : "☰";
+  menuToggle.setAttribute("aria-expanded", opened);
+});
+document.querySelectorAll("#navMenu a").forEach(l => l.addEventListener("click", () => {
+  navMenu.classList.remove("active");
+  menuToggle.textContent = "☰";
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+// NAVBAR SCROLL
+const header = document.getElementById("header");
+window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 70), {passive:true});
+
+// LIQUID CURSOR
+const cursor = document.querySelector(".liquid-cursor");
+if (window.matchMedia("(pointer:fine)").matches) {
+  let mx=0,my=0,cx=0,cy=0;
+  window.addEventListener("mousemove", e => {mx=e.clientX; my=e.clientY});
+  (function loop(){
+    cx += (mx-cx)*.12; cy += (my-cy)*.12;
+    cursor.style.left = cx+"px"; cursor.style.top = cy+"px";
+    requestAnimationFrame(loop);
+  })();
+}
+
+const PROJECT_IMGS=["png/dekor22.png","png/WhatsApp Image 2025-09-10 at 11.22.47.jpeg","png/WhatsApp Image 2025-09-10 at 11.22.52.jpeg","png/dekor14.jpeg","png/dekor21.png","png/dekor18.jpeg","png/WhatsApp Image 2025-09-10 at 11.22.46 (1).jpeg","png/dekor9.jpeg","png/dekor15.jpeg","png/dekor16.jpeg"];
+const EARTH_IMGS=PROJECT_IMGS.map(src=>{const i=new Image();i.src=src;return i});
+
+/* ============ BUMI PECAH (canvas) ============ */
+const earth = (() => {
+  const canvas = document.getElementById("earthCanvas");
+  const ctx = canvas.getContext("2d");
+  let W, H, R, dpr, p = 0, rot = 0, visible = false;
+
+  // pseudo-benua: true kalau titik (lat, lon) adalah daratan
+  const isLand = (lat, lon) => {
+    const v = Math.sin(lon*2.1+1)*Math.cos(lat*3.2) + Math.sin(lon*4.3+lat*2)*.45 + Math.cos(lon*1.2-lat*5)*.25;
+    return v > .35;
+  };
+
+  // pecahan segitiga di permukaan bola (fibonacci sphere)
+  const N = 150, shards = [], ga = Math.PI*(3-Math.sqrt(5));
+  for (let i=0;i<N;i++){
+    const y = 1-(i/(N-1))*2, r = Math.sqrt(1-y*y), th = ga*i;
+    const c = [Math.cos(th)*r, y, Math.sin(th)*r];
+    const lat = Math.asin(y), lon = Math.atan2(c[2], c[0]);
+    // dua vektor tangen
+    let a = [-c[2], 0, c[0]]; const al = Math.hypot(a[0],a[2])||1; a = a.map(v=>v/al);
+    const b = [c[1]*a[2]-c[2]*a[1], c[2]*a[0]-c[0]*a[2], c[0]*a[1]-c[1]*a[0]];
+    const size = .21, off = Math.random()*6.28, verts = [];
+    for (let k=0;k<3;k++){
+      const ang = off + k*2.094 + (Math.random()-.5)*.5, s = size*(.9+Math.random()*.5);
+      const v = [0,1,2].map(j => c[j] + (a[j]*Math.cos(ang)+b[j]*Math.sin(ang))*s);
+      const l = Math.hypot(...v); verts.push(v.map(x=>x/l));
+    }
+    shards.push({c, verts, land:isLand(lat,lon), im:i, pw:2+Math.random()*5, spin:(Math.random()-.5)*10, dx:(Math.random()-.5)*2, dy:(Math.random()-.5)*2});
+  }
+  // bintang
+  const stars = Array.from({length:130}, () => ({x:Math.random(), y:Math.random(), s:Math.random()*1.6+.3, t:Math.random()*6}));
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    R = Math.min(W,H)*.34;
+  }
+
+  // putar sumbu Y lalu miringkan sumbu X
+  const proj = (v, ry, tilt) => {
+    const cs=Math.cos(ry), sn=Math.sin(ry);
+    let x=v[0]*cs+v[2]*sn, z=-v[0]*sn+v[2]*cs, y=v[1];
+    const ct=Math.cos(tilt), st=Math.sin(tilt);
+    const y2=y*ct-z*st, z2=y*st+z*ct;
+    return [x,y2,z2];
+  };
+
+  function draw(t){
+    if (!visible) return;
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2, cy=H*.52;
+    // bintang
+    stars.forEach(s => {
+      ctx.globalAlpha = (.35+.65*Math.abs(Math.sin(t/900+s.t)));
+      ctx.fillStyle="#fff"; ctx.fillRect(s.x*W, s.y*H, s.s, s.s);
+    });
+    const e = Math.max(0,(p-.3)/.7);              // 0..1 tingkat pecah
+    const grow = .72 + Math.min(p/.3,1)*.28;       // bumi membesar
+    const ry = t/5000 + p*3, tilt = .35;
+    const Rr = R*grow;
+
+    // glow atmosfer
+    const g = ctx.createRadialGradient(cx,cy,Rr*.9,cx,cy,Rr*1.6);
+    g.addColorStop(0,"rgba(255,60,150,"+(.35*(1-e))+")"); g.addColorStop(1,"rgba(255,60,150,0)");
+    ctx.globalAlpha=1; ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,Rr*1.6,0,6.283); ctx.fill();
+
+    // urutkan pecahan dari belakang ke depan
+    const list = shards.map(s => ({s, pc:proj(s.c,ry,tilt)})).sort((a,b)=>a.pc[2]-b.pc[2]);
+    for (const {s,pc} of list){
+      if (e===0 && pc[2] < -.05) continue;         // sebelum pecah: hanya sisi depan
+      const out = 1 + Math.pow(e,1.6)*s.pw;
+      const mx = cx + pc[0]*Rr*out + s.dx*e*W*.35;
+      const my = cy + pc[1]*Rr*out + s.dy*e*H*.35 + e*e*H*.25;
+      const ang = s.spin*e;
+      const ca=Math.cos(ang), sa=Math.sin(ang);
+      ctx.beginPath();
+      s.verts.forEach((v,i) => {
+        const pv = proj(v,ry,tilt);
+        const ox=(pv[0]-pc[0])*Rr*(1+e*.4), oy=(pv[1]-pc[1])*Rr*(1+e*.4);
+        const X = mx + ox*ca - oy*sa, Y = my + ox*sa + oy*ca;
+        i? ctx.lineTo(X,Y) : ctx.moveTo(X,Y);
+      });
+      ctx.closePath();
+      const light = Math.max(.15, pc[2]*.5+.55);
+      const a = Math.max(0, 1 - Math.pow(e,1.3));
+      ctx.globalAlpha = a * (pc[2]<0 && e>0 ? .55 : 1);
+      const img = EARTH_IMGS[s.im % EARTH_IMGS.length], sz = Rr*.32*(1+e*.4);
+      ctx.save(); ctx.clip();
+      if (img.complete && img.naturalWidth){
+        const k = Math.max(sz*2/img.naturalWidth, sz*2/img.naturalHeight), w = img.naturalWidth*k, h = img.naturalHeight*k;
+        ctx.translate(mx,my); ctx.rotate(ang); ctx.drawImage(img,-w/2,-h/2,w,h);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+      } else { ctx.fillStyle="#c2185b"; ctx.fill(); }
+      ctx.fillStyle = `rgba(25,0,20,${(1-light)*.75})`; ctx.fill();   // bayangan bola
+      ctx.restore();
+      ctx.strokeStyle = e>0 ? `rgba(255,210,235,${.9*a})` : "rgba(255,255,255,.25)";
+      ctx.lineWidth = e>0 ? 2 : .7; ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  resize(); addEventListener("resize", resize);
+  return {
+    set progress(v){ p=v; },
+    set visible(v){ visible=v; },
+    draw
+  };
+})();
+
+/* ============ ANIMASI ============ */
+function startAnimations(){
+  if (!window.gsap || !window.ScrollTrigger){
+    document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el => {el.style.opacity=1; el.style.transform="none"});
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // HERO INTRO
+  gsap.timeline()
+    .from(".hero-tag",{y:30,opacity:0,duration:.8})
+    .from(".hero h1",{y:80,opacity:0,duration:1,ease:"power4.out"},"-=.3")
+    .from(".hero p",{y:30,opacity:0,duration:.8},"-=.5")
+    .from(".hero-buttons",{y:30,opacity:0,duration:.8},"-=.5");
+
+  gsap.to(".hero-bg",{scale:1,yPercent:15,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+
+  // ===== BUMI: pin + pecah mengikuti scroll =====
+  gsap.ticker.add(t => earth.draw(t*1000));
+  ScrollTrigger.create({
+    trigger:"#earth", start:"top top", end:"+=2400", pin:true, scrub:true,
+    onUpdate: s => {
+      earth.progress = s.progress;
+      gsap.set(".earth-text.intro",{opacity:1-Math.min(s.progress/.25,1), y:-s.progress*80});
+      const k = Math.min(Math.max((s.progress-.55)/.35,0),1);
+      gsap.set(".earth-text.after",{opacity:k*(1-Math.max((s.progress-.95)/.05,0)), scale:.8+k*.2});
+    }
+  });
+  new IntersectionObserver(en=>earth.visible=en[0].isIntersecting).observe(document.getElementById("earth"));
+
+  // SCROLL REVEAL
+  const rv = (sel, vars, start) => gsap.utils.toArray(sel).forEach(el =>
+    gsap.fromTo(el, vars, {x:0,y:0,opacity:1,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start,once:true}}));
+  rv(".reveal",{y:65,opacity:0},"top 88%");
+  rv(".reveal-left",{x:-70,opacity:0},"top 85%");
+  rv(".reveal-right",{x:70,opacity:0},"top 85%");
+
+  // ===== GALLERY: 3 kolom jalan otomatis naik / turun / naik, scroll = percepat =====
+  const win = document.getElementById("gallery"), tweens = [];
+  [0,1,2].forEach(c => {
+    const col = document.createElement("div"); col.className = "g-col";
+    const track = document.createElement("div"); track.className = "g-track";
+    const mine = PROJECT_IMGS.filter((_,i) => i%3===c);
+    [...mine, ...mine].forEach((src,i) => {
+      const d = document.createElement("div"); d.className = "project-card";
+      d.innerHTML = `<img src="${src}" alt="Project Dekorasi ${(i%mine.length)*3+c+1}" loading="lazy">`;
+      track.appendChild(d);
+    });
+    col.appendChild(track); win.appendChild(col);
+    const up = c%2===0;
+    const tw = gsap.fromTo(track, {yPercent: up?0:-50}, {yPercent: up?-50:0, duration:34+c*6, ease:"none", repeat:-1});
+    tweens.push(tw);
+    col.addEventListener("mouseenter", () => gsap.to(tw,{timeScale:0,duration:.5}));
+    col.addEventListener("mouseleave", () => gsap.to(tw,{timeScale:1,duration:.5}));
+  });
+  // makin kencang scroll, makin cepat kolom bergerak
+  ScrollTrigger.create({trigger:"#projects",start:"top bottom",end:"bottom top",onUpdate:self=>{
+    const v = Math.min(Math.abs(self.getVelocity())/350,7);
+    tweens.forEach(t => { if (t.timeScale()>0.01) gsap.to(t,{timeScale:1+v,duration:.25,overwrite:true,onComplete:()=>gsap.to(t,{timeScale:1,duration:1.2})}); });
+  }});
+  // masuk dengan efek "meledak" dari tengah (bekas pecahan bumi)
+  if (!reduce) gsap.fromTo(win,
+    {scale:.5, rotationX:40, y:140, opacity:0, clipPath:"circle(12% at 50% 50%)", transformPerspective:1200},
+    {scale:1, rotationX:0, y:0, opacity:1, clipPath:"circle(80% at 50% 50%)", ease:"power3.out",
+     scrollTrigger:{trigger:win,start:"top 100%",end:"top 35%",scrub:.8}});
+  // parallax miring pelan saat scroll
+  if (!reduce) gsap.fromTo(win,{rotationZ:-1.5},{rotationZ:1.5,ease:"none",scrollTrigger:{trigger:win,start:"top bottom",end:"bottom top",scrub:true}});
+
+  // SERVICES
+  gsap.from(".service-card",{y:70,opacity:0,stagger:.15,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".service-grid",start:"top 85%",once:true}});
+
+  // COUNTER
+  gsap.utils.toArray(".counter").forEach(c => {
+    gsap.fromTo(c,{innerText:0},{innerText:Number(c.dataset.target),duration:2,snap:{innerText:1},ease:"power2.out",
+      scrollTrigger:{trigger:c,start:"top 90%",once:true}});
+  });
+
+  // TILT hanya untuk kartu layanan
+  if (matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".service-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        gsap.to(card,{rotateX:(r.height/2-(e.clientY-r.top))/18, rotateY:((e.clientX-r.left)-r.width/2)/18, duration:.3, ease:"power2.out"});
+      });
+      card.addEventListener("mouseleave", () => gsap.to(card,{rotateX:0,rotateY:0,duration:.5}));
+    });
+  }
+  ScrollTrigger.refresh();
+}
+
+// REDUCED MOTION
+if (matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el => {el.style.opacity=1; el.style.transform="none"});
+}
+</script>
 </body>
 </html>
